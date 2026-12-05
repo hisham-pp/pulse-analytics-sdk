@@ -219,6 +219,8 @@ export function Analytics({
       }
     };
 
+    let cleanupPageviews: (() => void) | undefined;
+
     if (trackPageviews) {
       recordPageview();
 
@@ -244,7 +246,7 @@ export function Analytics({
       };
       document.addEventListener("visibilitychange", handleVisibility);
 
-      var cleanupPageviews = () => {
+      cleanupPageviews = () => {
         window.history.pushState = origPushState;
         window.history.replaceState = origReplaceState;
         window.removeEventListener("popstate", recordPageview);

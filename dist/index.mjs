@@ -155,6 +155,7 @@ function Analytics({
         sendPayload(config, { eventType: "leave", durationMs }, true);
       }
     };
+    let cleanupPageviews;
     if (trackPageviews) {
       recordPageview();
       const origPushState = window.history.pushState;
@@ -175,7 +176,7 @@ function Analytics({
         }
       };
       document.addEventListener("visibilitychange", handleVisibility);
-      var cleanupPageviews = () => {
+      cleanupPageviews = () => {
         window.history.pushState = origPushState;
         window.history.replaceState = origReplaceState;
         window.removeEventListener("popstate", recordPageview);
